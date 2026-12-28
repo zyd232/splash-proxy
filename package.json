@@ -1,0 +1,14 @@
+{
+  "name": "splash-proxy",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Standalone Splash process supervisor and OpenAI-compatible gateway",
+  "scripts": {
+    "test:router": "python3 tests/smoke_router.py",
+    "test:security": "python3 tests/smoke_security.py",
+    "test:frontends": "python3 tests/smoke_frontends.py",
+    "test:supervisor": "python3 tests/smoke_supervisor.py",
+    "test": "npm run test:router && npm run test:security && npm run test:frontends && npm run test:supervisor",
+    "check": "python3 splash-proxy.py check"
+  }
+}

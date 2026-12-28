@@ -1,0 +1,4 @@
+# splash-proxy runtime requirements
+# - Python >= 3.9
+# - No third-party packages: only the Python standard library is used.
+# Tests also use only the standard library (unittest).

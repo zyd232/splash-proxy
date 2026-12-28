@@ -1,0 +1,84 @@
+{
+  "engine": {
+    "path": "/path/to/splash",
+    "base_args": ["serve"],
+    "env": {
+      "SPLASH_DATA_DIR": "~/splash/data"
+    },
+    "health": {
+      "path": "/v1/models",
+      "timeout_s": 300
+    }
+  },
+  "proxy": {
+    "bind_host": "127.0.0.1",
+    "state_file": "state/active",
+    "logs_dir": "logs"
+  },
+  "security": {
+    "api_key": "",
+    "api_key_env": "SPLASH_PROXY_API_KEY",
+    "allowed_hosts": []
+  },
+  "policy": {
+    "max_live_instances": 1,
+    "start_initial": true,
+    "auto_restart": true,
+    "stop_grace_s": 20
+  },
+  "router": {
+    "enabled": true,
+    "host": "127.0.0.1",
+    "port": 8325,
+    "max_request_bytes": 134217728
+  },
+  "instances": [
+    {
+      "name": "example-a",
+      "bind_host": "127.0.0.1",
+      "upstream_port": 9320,
+      "priority": 100,
+      "args": [
+        "--model",
+        "local/Example-Model-A",
+        "--model-dir",
+        "/path/to/models/example-a/model.gguf",
+        "--draft-model",
+        "/path/to/models/example-a/draft",
+        "--mmproj",
+        "/path/to/models/example-a/mmproj.gguf",
+        "--max-concurrent-requests",
+        "3",
+        "--served-model-name",
+        "example-a",
+        "--served-model-name",
+        "example-a-short",
+        "--announce-served-name"
+      ],
+      "env": {},
+      "aliases": ["example-a-extra"]
+    },
+    {
+      "name": "example-b",
+      "upstream_port": 9321,
+      "priority": 90,
+      "args": [
+        "--model",
+        "local/Example-Model-B",
+        "--model-dir",
+        "/path/to/models/example-b/model.gguf",
+        "--lora",
+        "/path/to/models/example-b/lora",
+        "--max-concurrent-requests",
+        "3",
+        "--served-model-name",
+        "example-b",
+        "--served-model-name",
+        "example-b-short",
+        "--announce-served-name"
+      ],
+      "env": {},
+      "aliases": []
+    }
+  ]
+}

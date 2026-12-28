@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+logs/
+state/
+proxy.log
+*.bak-*
+config.json
+tests/.tmp/
+node_modules/
