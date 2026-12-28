@@ -4,9 +4,9 @@ English | [中文](README.zh-CN.md)
 
 Upstream Splash repository: [incoai/splash](https://github.com/incoai/splash)
 
-> **Every instance, a model. One endpoint for them all.**
+> **Many models, one endpoint.**
 >
-> splash-proxy turns every configured [Splash](https://github.com/incoai/splash) instance into a selectable model behind a single OpenAI-compatible endpoint. Clients browse `/v1/models` and call `/v1/chat/completions` exactly like they would a hosted router — picking a model by name — while splash-proxy supervises the loading, switching and recycling of the instances underneath.
+> splash-proxy puts every configured [Splash](https://github.com/incoai/splash) instance behind a single OpenAI-compatible endpoint as a model you can call by name. Clients browse `/v1/models` and call `/v1/chat/completions` exactly like a hosted router — picking a model by name — while splash-proxy handles the loading, switching and eviction of instances underneath.
 
 One splash-proxy process is responsible for:
 

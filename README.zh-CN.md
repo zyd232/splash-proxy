@@ -4,9 +4,9 @@
 
 Splash 官方仓库：[incoai/splash](https://github.com/incoai/splash)
 
-> **一实例一模型，一端点服务全部。**
+> **多模型，一端点。**
 >
-> splash-proxy 把每个配置好的 [Splash](https://github.com/incoai/splash) 实例变成一个可选模型，统一挂在一个 OpenAI 兼容端点后面。客户端像使用云端 router 一样查询 `/v1/models`、按模型名调用 `/v1/chat/completions`，而实例的加载、切换与回收全部由 splash-proxy 在底层接管。
+> splash-proxy 把每个配置好的 [Splash](https://github.com/incoai/splash) 实例变成一个可按名调用的模型，统一挂在一个 OpenAI 兼容端点后面。客户端像使用云端 router 一样查询 `/v1/models`、按模型名调用 `/v1/chat/completions`，而实例的加载、切换与回收全部由 splash-proxy 在底层接管。
 
 一个 splash-proxy 进程负责：
 
