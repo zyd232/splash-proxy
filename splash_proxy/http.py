@@ -159,7 +159,10 @@ def forward(port, method, path, headers, body, wfile, host="127.0.0.1"):
             wfile.flush()
             started = True
             while True:
-                data = stream.read(65536)
+                # read1(), not read(): read(n) waits until n bytes or EOF, which
+                # would batch small SSE chunks into 64 KiB bursts; read1()
+                # returns as soon as the upstream sends anything.
+                data = stream.read1(65536)
                 if not data:
                     break
                 wfile.write(data)

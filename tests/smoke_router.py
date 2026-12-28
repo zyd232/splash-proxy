@@ -139,6 +139,29 @@ class FakeSplash(BaseHTTPRequestHandler):
         RECORDS.append({"path": self.path, "headers": dict(self.headers.items()),
                         "body": body})
         model = body.get("model") if isinstance(body, dict) else None
+        if isinstance(body, dict) and body.get("stream") and body.get("delay_first"):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/event-stream")
+            self.send_header("Transfer-Encoding", "chunked")
+            self.send_header("Connection", "close")
+            self.end_headers()
+
+            def chunked(payload):
+                return ("%x\r\n" % len(payload)).encode() + payload + b"\r\n"
+
+            event = ("data: " + json.dumps({
+                "id": "chunk_1", "object": "chat.completion.chunk", "model": model,
+                "choices": [{"index": 0, "delta": {"content": "a"},
+                             "finish_reason": None}],
+            }) + "\n\n").encode()
+            self.wfile.write(chunked(event))
+            self.wfile.flush()
+            time.sleep(0.3)
+            done = b"data: [DONE]\n\n"
+            self.wfile.write(chunked(done) + b"0\r\n\r\n")
+            self.wfile.flush()
+            time.sleep(0.2)
+            return
         if isinstance(body, dict) and body.get("stream"):
             self.send_response(200)
             self.send_header("Content-Type", "text/event-stream")
@@ -288,6 +311,23 @@ try:
     status, _, data = request("GET", "/v1/responses/resp_1")
     assert status == 200 and json.loads(data)["path"] == "/v1/responses/resp_1"
     supervisor.active = None
+
+    # streaming must arrive incrementally: the proxy must not buffer small SSE
+    # chunks until 64 KiB or until the upstream closes (read vs read1 bug)
+    conn = http.client.HTTPConnection("127.0.0.1", ROUTER_PORT, timeout=10)
+    conn.request("POST", "/v1/chat/completions",
+                 body=json.dumps({"model": A_ID, "messages": [],
+                                  "stream": True, "delay_first": True}).encode(),
+                 headers={"Content-Type": "application/json"})
+    response = conn.getresponse()
+    t_start = time.time()
+    first_line = response.readline()
+    t_first = time.time() - t_start
+    assert first_line.startswith(b"data:"), first_line
+    assert t_first < 0.25, "first SSE chunk took %.2fs (proxy is buffering)" % t_first
+    while response.readline():
+        pass
+    conn.close()
 
     # metadata cached from an active/ready instance is included
     registry.cache_from_models_payload(A, {
