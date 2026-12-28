@@ -170,3 +170,7 @@ HTTP 管理接口（默认在 router 根路径下）：
 - 错误响应为 OpenAI 错误信封：未知模型 404 `model_not_found`；生成类接口缺 `model` 400 `missing_model`；非法 JSON 400 `invalid_json`；实例被 stop 503 `model_disabled`；激活失败 503 `model_activation_failed`；上游不可达 502 `upstream_unavailable`。
 - 本地/说明接口：`GET /health`、`GET /status`、`GET /`（HTML 说明页或带 `Accept: application/json` 的 JSON 摘要）。
 
+## 许可证
+
+MIT © [zyd232](LICENSE)
+

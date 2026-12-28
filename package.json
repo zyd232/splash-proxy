@@ -3,6 +3,12 @@
   "version": "0.2.0",
   "private": true,
   "description": "Standalone Splash process supervisor and OpenAI-compatible gateway",
+  "license": "MIT",
+  "author": "zyd232",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zyd232/splash-proxy.git"
+  },
   "scripts": {
     "test:router": "python3 tests/smoke_router.py",
     "test:security": "python3 tests/smoke_security.py",

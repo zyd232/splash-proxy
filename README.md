@@ -170,3 +170,7 @@ The direct router base URL is `http://<host>:8325/v1`; when mounted under a path
 - Errors use OpenAI's error envelope: unknown model 404 `model_not_found`; missing `model` on generation endpoints 400 `missing_model`; invalid JSON 400 `invalid_json`; stopped instance 503 `model_disabled`; activation failure 503 `model_activation_failed`; unreachable upstream 502 `upstream_unavailable`.
 - Local/landing endpoints: `GET /health`, `GET /status`, `GET /` (HTML landing page, or a JSON summary with `Accept: application/json`).
 
+## License
+
+MIT © [zyd232](LICENSE)
+
