@@ -4,7 +4,11 @@ English | [中文](README.zh-CN.md)
 
 Upstream Splash repository: [incoai/splash](https://github.com/incoai/splash)
 
-A standalone [Splash](https://github.com/incoai/splash) process supervisor and OpenAI-compatible gateway. One splash-proxy process is responsible for:
+> **Every instance, a model. One endpoint for them all.**
+>
+> splash-proxy turns every configured [Splash](https://github.com/incoai/splash) instance into a selectable model behind a single OpenAI-compatible endpoint. Clients browse `/v1/models` and call `/v1/chat/completions` exactly like they would a hosted router — picking a model by name — while splash-proxy supervises the loading, switching and recycling of the instances underneath.
+
+One splash-proxy process is responsible for:
 
 - reading the Splash engine path, per-instance launch arguments and runtime policy from `config.json`;
 - starting, stopping and restarting Splash instances on demand, and respawning instances that crash;

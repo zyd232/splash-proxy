@@ -2,7 +2,7 @@
   "name": "splash-proxy",
   "version": "0.2.0",
   "private": true,
-  "description": "Standalone Splash process supervisor and OpenAI-compatible gateway",
+  "description": "Splash instances as selectable models behind one OpenAI-compatible endpoint",
   "license": "MIT",
   "author": "zyd232",
   "repository": {
