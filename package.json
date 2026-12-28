@@ -1,6 +1,6 @@
 {
   "name": "splash-proxy",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "description": "Many models, one endpoint — every Splash instance becomes a model you call by name behind a single OpenAI-compatible endpoint",
   "license": "MIT",
